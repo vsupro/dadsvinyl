@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e9e3db"><meta name="description" content="A little old school. A lot of good sound. Step inside Dads Vinyl, an interactive record shop and listening room in Amsterdam."><title>Dads Vinyl — Less skipping. More flipping.</title><link rel="icon" href="assets/loader.svg" type="image/svg+xml"><link rel="preload" as="image" href="assets/logo.svg"><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script><script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script><script type="module" src="turntable-3d.js"></script></head>
+<body class="intro-loading">
+<div class="loader" aria-label="Loading the listening room"><div class="loader-record"></div><span class="loader-status">SETTING THE NEEDLE <span id="load-percent">00</span></span></div>
+<a class="skip" href="#listening-room">Skip to the turntable</a>
+<header class="topbar"><button id="sound" aria-pressed="false">SOUND OFF</button></header>
+<main>
+<section class="scroll-story" aria-label="From sleeve to turntable"><div class="story-stage">
+<section class="hero" id="home" aria-label="Dads Vinyl">
+<div class="album-rail" id="collection" role="group" aria-label="Record collection">
+<button class="album" data-album="0" aria-label="Select Blue Notes" aria-pressed="true"><img src="assets/album-1.png" alt="Blue record sleeve from the Dads Vinyl collection" width="300" height="300"></button>
+<button class="album" data-album="1" aria-label="Select Moamoo" aria-pressed="false"><img src="assets/album-2.png" alt="Moamoo orange and red record sleeve" width="378" height="378"></button>
+<button class="album" data-album="2" aria-label="Select After Hours" aria-pressed="false"><img src="assets/album-3.png" alt="Dark geometric record sleeve" width="335" height="335"></button>
+<button class="album" data-album="3" aria-label="Select Colour in Motion" aria-pressed="false"><img src="assets/album-4.png" alt="Colourful abstract record sleeve" width="319" height="319"></button>
+</div>
+<h1 class="wordmark"><span class="sr-only">dads vinyl</span></h1>
+<button class="theme-toggle" id="theme" aria-label="Switch to night mode" aria-pressed="false"><span>◐</span></button>
+<div class="tagline"><p>LESS SKIPPING. MORE FLIPPING.</p><p>AMS.</p></div>
+
+</section>
+<div class="floating-record" id="floating-record"><div class="journey-tilt"><div class="record-flipper" id="flipper"><div class="record-face front"><img class="record-art" src="assets/record.png" alt="Vinyl record, side A" width="1900" height="1772" draggable="false"></div><div class="record-face back"><img class="record-art" src="assets/record.png" alt="Vinyl record, side B" width="1900" height="1772" draggable="false"><span class="back-label"><span>DADS VINYL</span><b>SIDE B</b></span></div></div><button class="record-hit" id="record-hit" aria-label="Play vinyl record. Drag to spin, double-click to flip."></button></div></div>
+<img class="story-tonearm" src="assets/turntable.png" alt="" aria-hidden="true" width="740" height="556">
+<section class="listening-room" id="listening-room" aria-labelledby="room-heading">
+<h2 class="sr-only" id="room-heading">Turntable</h2>
+<div class="deck" id="deck"><img class="deck-base" src="assets/turntable.png" alt="Silver turntable with black vinyl platter, tonearm and pitch slider" width="740" height="556">
+<div class="deck-platter" aria-hidden="true"><img src="assets/turntable.png" alt="" width="740" height="556"></div>
+<div class="deck-label" id="deck-label"><span>DADS VINYL</span><b id="deck-side">A</b><small id="deck-album">BLUE NOTES</small><i></i></div>
+<button class="deck-hit" id="deck-hit" aria-label="Play vinyl. Drag the platter to spin."></button><button class="hardware-start" id="hardware-start" aria-label="Start or stop the turntable"></button><button class="hardware-power" id="hardware-power" aria-label="Toggle sound"></button><input class="pitch" id="pitch" type="range" min="-4" max="4" value="0" step="0.1" aria-label="Pitch adjustment" aria-valuetext="Normal pitch"><span class="playing-light" aria-hidden="true"></span>
+</div>
+<div class="transport"><div class="now-playing"><span class="status-dot"></span><div><p id="track-title">Blue Notes <span>— Side A</span></p></div></div><div class="controls"><button class="play primary" id="play" aria-pressed="false"><span id="play-icon">▶</span> <span id="play-text">PLAY</span></button><button id="cue" class="cue" aria-label="Lower or lift the tonearm">LOWER ARM</button><button id="flip">FLIP <b id="side-badge">A</b></button><button id="speed" aria-label="Change speed to 45 RPM">33⅓ <small>RPM</small></button></div></div>
+<div class="player-bottom"><label class="volume-label">VOLUME <input id="volume" type="range" min="0" max="1" step="0.01" value="0.55" aria-label="Volume"></label><span id="time">00:00</span></div>
+
+</section>
+</div></section>
+<section class="about" id="about" aria-labelledby="about-heading"><div class="shop-image shop-one"><img src="assets/shop-1.png" alt="Shelves filled with records in the shop" width="567" height="708" loading="lazy"></div><div class="about-copy"><h2 id="about-heading">A little old school. A lot of good sound.</h2><p>Dads Vinyl is an independent record shop in Amsterdam for people who love music the way it was meant to be heard. From forgotten classics to new discoveries, we dig for records worth keeping, playing loud, and passing on.</p></div><div class="shop-image shop-two"><img src="assets/shop-2.png" alt="A selection of vinyl sleeves on display" width="676" height="1200" loading="lazy"></div></section>
+<section class="events" id="events" aria-labelledby="events-heading"><div class="events-title"><h2 id="events-heading">Upcoming events</h2></div><div class="event-filters" role="group" aria-label="Arrange events"><button data-sort="date" aria-pressed="true">By date</button><button data-sort="month" aria-pressed="false">By month</button><button data-sort="type" aria-pressed="false">By type</button></div><div id="event-list"></div></section>
+</main>
+<footer id="contact"><div class="footer-top"><nav aria-label="Footer navigation"><a href="#home">Home</a><a href="#collection">Collection</a><a href="#listening-room">Shop</a><a href="#contact" id="contact-link">Contact</a></nav><nav aria-label="More information"><button id="find-us">Find us</button><a href="#about">Our story</a><a href="#events">What’s on</a><button id="back-top">Back to top</button></nav></div><div class="wordmark footer-wordmark" role="img" aria-label="dads vinyl"></div></footer>
+<dialog id="info-dialog"><button id="close-dialog" aria-label="Close dialog">✕</button><span class="tiny-label">DADS VINYL / AMSTERDAM</span><h2>Dads Vinyl</h2><p>Contact details coming soon.</p><a href="#listening-room" id="dialog-listen">Back to the turntable</a></dialog><div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>
